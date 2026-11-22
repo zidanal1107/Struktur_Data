@@ -1,6 +1,6 @@
-package praktikum.demo.Data.MyLinkedList;
+package praktikum.demo.StrukturData.MyLinkedList;
 
-import praktikum.demo.Data.Node;
+import praktikum.demo.StrukturData.Node;
 
 public class MyLinkedList<T> {
     private Node head, tail;

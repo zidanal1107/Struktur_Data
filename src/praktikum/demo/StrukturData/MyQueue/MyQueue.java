@@ -1,6 +1,5 @@
-package praktikum.demo.Data.MyQueue;
-import praktikum.demo.Data.MyLinkedList.MyLinkedList;
-import praktikum.demo.Services.FoodOrder;
+package praktikum.demo.StrukturData.MyQueue;
+import praktikum.demo.StrukturData.MyLinkedList.MyLinkedList;
 
 public class MyQueue<T> {
     private MyLinkedList<T> linkedList;

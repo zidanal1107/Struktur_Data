@@ -1,4 +1,4 @@
-package praktikum.demo.Data;
+package praktikum.demo.StrukturData;
 
 public class Node<T> {
     private T data;

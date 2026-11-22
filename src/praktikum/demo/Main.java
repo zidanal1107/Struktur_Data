@@ -10,7 +10,7 @@ public class Main {
     static boolean mainMenu(Scanner in, ControllerMenu menu, OrderManager orderManager) {
         System.out.println("=== Food Ordering System ===");
         System.out.println("1. Add Customer Order\n2. Display Active Orders\n3. Display Order Queue\n4. Process Next Order" +
-                "\n5. Undo Last Transaction\n6. Display Transaction History\n7. Remove Order\n8. Exit");
+                "\n5. Undo Last Transaction\n6. Display Transaction History\n7. Menu Catalog\n8. Remove Order\n0. Exit");
         System.out.print("Choose menu: ");
         int choice = in.nextInt();
         in.nextLine();
@@ -22,8 +22,9 @@ public class Main {
             case 4 -> orderManager.processOrder();
             case 5 -> orderManager.undoTransaction();
             case 6 -> orderManager.transactionHistory();
-            case 7 -> orderManager.remove(in);
-            case 8 -> {
+            case 7 -> orderManager.menuCatalog();
+            case 8 -> orderManager.remove(in);
+            case 0 -> {
                 return false;
             }
             default -> System.out.println("\nInvalid choice\n");

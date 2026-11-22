@@ -1,6 +1,6 @@
-package praktikum.demo.Data.MyStack;
+package praktikum.demo.StrukturData.MyStack;
 
-import praktikum.demo.Data.MyLinkedList.MyLinkedList;
+import praktikum.demo.StrukturData.MyLinkedList.MyLinkedList;
 
 public class MyStack<T> {
     private MyLinkedList<T> linkedList;

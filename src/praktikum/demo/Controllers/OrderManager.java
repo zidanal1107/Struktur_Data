@@ -1,7 +1,9 @@
 package praktikum.demo.Controllers;
 
-import praktikum.demo.Data.MyQueue.MyQueue;
-import praktikum.demo.Data.MyStack.MyStack;
+import praktikum.demo.StrukturData.MyGTree.MyGTree;
+import praktikum.demo.StrukturData.MyQueue.MyQueue;
+import praktikum.demo.StrukturData.MyStack.MyStack;
+import praktikum.demo.Services.FoodCategory;
 import praktikum.demo.Services.FoodOrder;
 import praktikum.demo.Services.OrderItem;
 
@@ -12,6 +14,7 @@ public class OrderManager {
     private ArrayList<FoodOrder<?>> arrayList;
     private MyQueue<FoodOrder<?>> queue;
     private MyStack<FoodOrder<?>> stack;
+    private MyGTree<String> tree;
 
     public OrderManager() {
         arrayList = new ArrayList<>();
@@ -152,6 +155,16 @@ public class OrderManager {
             System.out.println((i + 1) + ". " + order.getCode() + " - " + order.getName());
         }
         System.out.println("===============================\n");
+    }
 
+    public void menuCatalog() {
+        String root = "Restaurant Menu";
+        tree = new MyGTree<>(root);
+        tree.add(root, FoodCategory.FOOD.name());
+        tree.add(root, FoodCategory.BEVERAGE.name());
+        tree.add(root, FoodCategory.DESSERT.name());
+        System.out.println("=== MENU CATALOG ===");
+        tree.display();
+        System.out.println();
     }
 }

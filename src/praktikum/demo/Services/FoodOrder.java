@@ -1,6 +1,6 @@
 package praktikum.demo.Services;
 
-import praktikum.demo.Data.MyLinkedList.MyLinkedList;
+import praktikum.demo.StrukturData.MyLinkedList.MyLinkedList;
 
 public class FoodOrder<T> extends Customer<T> {
     private String code;
