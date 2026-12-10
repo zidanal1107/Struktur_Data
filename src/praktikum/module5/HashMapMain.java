@@ -38,5 +38,10 @@ public class HashMapMain {
 
         System.out.println("\nTicket data after removing " + ticketIdToRemove + ":");
         System.out.println(ticketData);
+
+        System.out.println(ticketData.containsKey(ticketIdToCheck));
+
+//        System.out.println(ticketData.containsKey("TKT003"));
+//        System.out.println(ticketData.containsValue("Budi"));
     }
 }

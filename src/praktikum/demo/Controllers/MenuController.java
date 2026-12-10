@@ -2,12 +2,14 @@ package praktikum.demo.Controllers;
 
 import praktikum.demo.Services.FoodCategory;
 import praktikum.demo.Services.FoodOrder;
+import praktikum.demo.Services.MenuItems;
 import praktikum.demo.Services.OrderItem;
 
+import java.util.HashMap;
 import java.util.Scanner;
 
-public class ControllerMenu {
-    public void homeMenu(Scanner in, OrderManager orderManager) {
+public class MenuController {
+    public void orderingMenu(Scanner in, OrderManager orderManager) {
         char choice;
         do {
             System.out.println("=== Food Ordering System ===");
@@ -82,6 +84,30 @@ public class ControllerMenu {
             return true;
         } catch (NumberFormatException e) {
             return false;
+        }
+    }
+
+    public static void menuManagement(Scanner in, HashMap<String, MenuItems> hashMap, MenuItems items) {
+        while (true) {
+            System.out.print("=======================\n" +
+                    "=== MENU MANAGEMENT ===\n" +
+                    "1. Add Menu Item\n2. View Menu List\n3. Search Menu Item\n4. Add Stock\n" +
+                    "5. Remove Menu Item\n6. Update Menu Price\n0. Back\n" +
+                    "Choose menu: ");
+            int choose = in.nextInt();
+            in.nextLine();
+
+            switch (choose) {
+                case 1 -> ProcessController.addMenuItem(in,hashMap, items);
+                case 2 -> DisplayController.displayMenuItems(hashMap);
+                case 3 -> ProcessController.searchMenuItem(hashMap,items,in);
+                case 4 -> ProcessController.addStock(in,hashMap);
+                case 5 -> ProcessController.removeMenuItem(in,hashMap);
+                case 6 -> ProcessController.updateMenuPrice(in,hashMap);
+                case 0 -> {
+                    return;
+                }
+            }
         }
     }
 }
