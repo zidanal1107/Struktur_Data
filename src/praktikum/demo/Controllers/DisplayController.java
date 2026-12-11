@@ -2,11 +2,11 @@ package praktikum.demo.Controllers;
 
 import praktikum.demo.Services.FoodOrder;
 import praktikum.demo.Services.MenuItems;
+import praktikum.demo.StrukturData.MyHashMap.MyHashMap;
+import praktikum.demo.StrukturData.MyHashMap.MyMap;
 import praktikum.demo.StrukturData.MyQueue.MyQueue;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
 
 public class DisplayController {
     public static void displayCtrl(ArrayList<FoodOrder<?>> arrayList) {
@@ -44,7 +44,7 @@ public class DisplayController {
         System.out.println("===============================\n");
     }
 
-    public static void displayMenuItems(HashMap<String, MenuItems> hashMap) {
+    public static void displayMenuItems(MyHashMap<String, MenuItems> hashMap) {
         if (hashMap.isEmpty()) {
             System.out.println("\nMenu is empty\n");
             return;
@@ -52,7 +52,7 @@ public class DisplayController {
 
         int i = 0;
         System.out.println("\n====== MENU LIST =======");
-        for (Map.Entry<String, MenuItems> e: hashMap.entrySet()) {
+        for (MyMap.Entry<String, MenuItems> e: hashMap.entrySet()) {
             e.getValue().display();
             i++;
         }

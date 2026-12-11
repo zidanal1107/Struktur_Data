@@ -4,8 +4,9 @@ import praktikum.demo.Services.FoodCategory;
 import praktikum.demo.Services.FoodOrder;
 import praktikum.demo.Services.MenuItems;
 import praktikum.demo.Services.OrderItem;
+import praktikum.demo.StrukturData.MyGTree.MyGTree;
+import praktikum.demo.StrukturData.MyHashMap.MyHashMap;
 
-import java.util.HashMap;
 import java.util.Scanner;
 
 public class MenuController {
@@ -87,7 +88,15 @@ public class MenuController {
         }
     }
 
-    public static void menuManagement(Scanner in, HashMap<String, MenuItems> hashMap, MenuItems items) {
+    public static void menuCatalog(MyGTree<String> tree) {
+        System.out.println("=== MENU CATALOG ===");
+        tree.display();
+        System.out.println();
+    }
+
+    public static void menuManagement(
+            Scanner in, MyHashMap<String, MenuItems> hashMap, MenuItems items, MyGTree<String> tree
+    ) {
         while (true) {
             System.out.print("=======================\n" +
                     "=== MENU MANAGEMENT ===\n" +
@@ -98,11 +107,11 @@ public class MenuController {
             in.nextLine();
 
             switch (choose) {
-                case 1 -> ProcessController.addMenuItem(in,hashMap, items);
+                case 1 -> ProcessController.addMenuItem(in,hashMap, items, tree);
                 case 2 -> DisplayController.displayMenuItems(hashMap);
                 case 3 -> ProcessController.searchMenuItem(hashMap,items,in);
                 case 4 -> ProcessController.addStock(in,hashMap);
-                case 5 -> ProcessController.removeMenuItem(in,hashMap);
+                case 5 -> ProcessController.removeMenuItem(in,hashMap, tree);
                 case 6 -> ProcessController.updateMenuPrice(in,hashMap);
                 case 0 -> {
                     return;

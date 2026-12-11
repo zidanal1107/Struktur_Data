@@ -13,7 +13,7 @@ public class FoodOrder<T> extends Customer<T> {
     }
 
     public void getItem() {
-        linkedList.dispaly();
+        linkedList.display();
     }
     public boolean find(OrderItem data) {
         return linkedList.findData(data);

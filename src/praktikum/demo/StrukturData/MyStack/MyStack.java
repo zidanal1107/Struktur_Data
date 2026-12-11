@@ -12,36 +12,43 @@ public class MyStack<T> {
     public boolean isEmpty() {
         return linkedList.isEmpty();
     }
+
     public int size() {
         return linkedList.size();
     }
+
     public void push(T data) {
         linkedList.addFirst(data);
     }
+
     public T pop() {
         if (isEmpty())
             throw new IndexOutOfBoundsException("Stack is empty");
-        T data = linkedList.findData(0);
+        T data = linkedList.get(0);
         linkedList.remove(0);
         return data;
     }
+
     public T peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException("Stack is empty");
-        return linkedList.findData(0);
+        return linkedList.get(0);
     }
+
     public void display() {
         if (isEmpty())
             throw new IndexOutOfBoundsException("Stack is empty");
-        linkedList.dispaly();
+        linkedList.display();
     }
+
     public void clear() {
         while (!isEmpty()) {
             linkedList.remove(0);
         }
     }
+
     public T get(int index) {
-        return linkedList.findData(index);
+        return linkedList.get(index);
     }
 
     public static void main(String[] args) {

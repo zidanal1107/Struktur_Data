@@ -1,4 +1,5 @@
 package praktikum.demo.StrukturData.MyQueue;
+
 import praktikum.demo.StrukturData.MyLinkedList.MyLinkedList;
 
 public class MyQueue<T> {
@@ -11,6 +12,7 @@ public class MyQueue<T> {
     public boolean isEmpty() {
         return linkedList.isEmpty();
     }
+
     public int size() {
         return linkedList.size();
     }
@@ -18,36 +20,43 @@ public class MyQueue<T> {
     public void enqueue(T data) {
         linkedList.addNormalPassenger(data);
     }
+
     public T dequeue() {
         if (isEmpty())
             throw new IndexOutOfBoundsException("Queue is empty");
-        T data = linkedList.findData(0);
+        T data = linkedList.get(0);
         linkedList.remove(0);
         return data;
     }
+
     public void remove(int index) {
         if (isEmpty())
             throw new IndexOutOfBoundsException("Queue is empty");
         linkedList.remove(index);
     }
+
     public void display() {
         if (isEmpty())
             throw new IndexOutOfBoundsException("Queue is empty");
-        linkedList.dispaly();
+        linkedList.display();
     }
+
     public T peek() {
         if (isEmpty())
             throw new IndexOutOfBoundsException("Queue is empty");
-        return linkedList.findData(0);
+        return linkedList.get(0);
     }
+
     public void clear() {
         while (!isEmpty()) {
             linkedList.remove(0);
         }
     }
+
     public T get(int index) {
-        return linkedList.findData(index);
+        return linkedList.get(index);
     }
+
     public static void main(String[] args) {
         MyQueue<String> queue = new MyQueue<>();
         queue.enqueue("1");

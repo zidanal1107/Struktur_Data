@@ -85,6 +85,30 @@ public class MyGTree<T> {
         }
     }
 
+    private Node<T> findParent(Node<T> node, T name) {
+        for (Node<T> child : node.children) {
+            if (child.name.equals(name)) return node;
+            Node<T> result = findParent(child, name);
+            if (result != null) return result;
+        }
+        return null;
+    }
+
+    public boolean remove(T name) {
+        if (root.name.equals(name)) return false;
+
+        Node<T> parent = findParent(root, name);
+        if (parent == null) return false;
+
+        for (int i = 0; i < parent.children.size(); i++) {
+            if (parent.children.get(i).name.equals(name)) {
+                parent.children.remove(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static void main(String[] args) {
         MyGTree<String> bst = new MyGTree<>("MENU");
 
@@ -98,5 +122,7 @@ public class MyGTree<T> {
         System.out.println(bst.size());
         System.out.println(bst.height());
         bst.leaf();
+        bst.remove("aaa");
+        bst.display();
     }
 }

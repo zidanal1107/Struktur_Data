@@ -3,12 +3,14 @@ package praktikum.demo.Controllers;
 import praktikum.demo.Services.FoodCategory;
 import praktikum.demo.Services.FoodOrder;
 import praktikum.demo.Services.MenuItems;
+import praktikum.demo.Services.OrderItem;
+import praktikum.demo.StrukturData.MyGTree.MyGTree;
+import praktikum.demo.StrukturData.MyHashMap.MyHashMap;
 import praktikum.demo.StrukturData.MyQueue.MyQueue;
 import praktikum.demo.StrukturData.MyStack.MyStack;
 
 import java.awt.*;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Scanner;
 
 public class ProcessController {
@@ -67,7 +69,9 @@ public class ProcessController {
         System.out.println("\nUndo transaction successfully.\n");
     }
 
-    public static void addMenuItem(Scanner in, HashMap<String, MenuItems> hashMap, MenuItems items) {
+    public static void addMenuItem(
+            Scanner in, MyHashMap<String, MenuItems> hashMap, MenuItems items, MyGTree<String> tree
+    ) {
         System.out.println("\n=== ADD NEW MENU ITEM ===");
         System.out.print("Enter menu name: ");
         String name = in.nextLine();
@@ -98,11 +102,45 @@ public class ProcessController {
 
         items = new MenuItems(name, category, stock, price);
         hashMap.put(name, items);
+        tree.add(category.name(), name);
 
         System.out.println("\nMenu item added successfully!\n");
     }
 
-    public static void searchMenuItem(HashMap<String, MenuItems> hashMap, MenuItems items, Scanner in) {
+    public static void remove(Scanner in, ArrayList<FoodOrder<?>> arrayList, MyQueue<FoodOrder<?>> queue) {
+        if (arrayList.isEmpty()) {
+            System.out.println("\nData is empty.\n");
+            return;
+        }
+        int i = 0;
+        System.out.println("\n============================");
+        for (FoodOrder order : arrayList) {
+            i++;
+            System.out.print(i + ". " + order.getCode() + " - " + order.getName());
+            System.out.println();
+        }
+        System.out.println("============================");
+        System.out.print("Choose number: ");
+        int index = in.nextInt();
+        in.nextLine();
+        index = index - 1;
+        FoodOrder order = arrayList.get(index);
+        queue.remove(index);
+        arrayList.remove(index);
+        System.out.println("Deleted: Name [" + order.getName() + "] Code [" + order.getCode() + "]\n");
+    }
+
+    public static void addItem(String code, OrderItem item, ArrayList<FoodOrder<?>> arrayList) {
+        for (FoodOrder<?> order : arrayList) {
+            if (order.getCode().equals(code)) {
+                order.addItem(item);
+                return;
+            }
+        }
+        throw new IndexOutOfBoundsException("Code not found");
+    }
+
+    public static void searchMenuItem(MyHashMap<String, MenuItems> hashMap, MenuItems items, Scanner in) {
         if (hashMap.isEmpty()) {
             System.out.println("\nMenu is empty\n");
             return;
@@ -119,7 +157,7 @@ public class ProcessController {
         }
     }
 
-    public static void addStock(Scanner in, HashMap<String, MenuItems> hashMap) {
+    public static void addStock(Scanner in, MyHashMap<String, MenuItems> hashMap) {
         if (hashMap.isEmpty()) {
             System.out.println("\nMenu is empty\n");
             return;
@@ -147,7 +185,7 @@ public class ProcessController {
                 name + ": " + items.getStock() + " -> " + items1.getStock());
     }
 
-    public static void removeMenuItem(Scanner in, HashMap<String, MenuItems> hashMap) {
+    public static void removeMenuItem(Scanner in, MyHashMap<String, MenuItems> hashMap, MyGTree<String> tree) {
         if (hashMap.isEmpty()) {
             System.out.println("\nMenu is empty\n");
             return;
@@ -163,13 +201,15 @@ public class ProcessController {
 
         MenuItems items = hashMap.get(name);
         hashMap.remove(name);
+        tree.remove(name);
+
         System.out.println("\nMenu item" + " \"" + items.getMenuName() + "\" " + "removed successfully." +
                 "\nRemaining stock      : " + items.getStock() +
                 "\nRemaining price      : " + items.getPrice() +
                 "\nRemaining category   : " + items.getCategory() + "\n");
     }
 
-    public static void updateMenuPrice(Scanner in, HashMap<String, MenuItems> hashMap) {
+    public static void updateMenuPrice(Scanner in, MyHashMap<String, MenuItems> hashMap) {
         if (hashMap.isEmpty()) {
             System.out.println("\nMenu is empty\n");
             return;
