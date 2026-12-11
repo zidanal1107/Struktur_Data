@@ -158,27 +158,4 @@ public class MyHashMap<K, V> implements MyMap<K, V> {
             System.out.println("END");
         }
     }
-
-    public static void main(String[] args) {
-        MyHashMap<Integer, String> map = new MyHashMap<>();
-        map.put(1,"A");
-        map.put(1,"A2");
-        map.put(3,"A3");
-        map.put(4,"Aw");
-        map.put(5,"As");
-        map.put(6,"Af");
-        map.put(7,"A4");
-        map.put(8,"A5");
-        map.put(9,"A6");
-        map.put(10,"A7");
-        map.put(11,"A8");
-        map.put(12,"A9");
-        map.put(13,"A0");
-        map.put(14,"Ag");
-        map.put(15,"Aj");
-        map.put(16,"Ak");
-        map.put(17,"Au");
-        map.put(18,"Az");
-        map.printBuckets();
-    }
 }

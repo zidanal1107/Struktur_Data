@@ -34,6 +34,10 @@ public class OrderManager {
         stack = new MyStack<>();
         tree = new MyGTree<>(root);
         hashMap = new MyHashMap<>();
+
+        if (tree.size() == 1) {
+            initial();
+        }
     }
 
     public void addOrderArrayList(FoodOrder<?> foodOrder) {
@@ -76,12 +80,7 @@ public class OrderManager {
         DisplayController.displayQueueCtrl(queue);
     }
 
-    public void menuCatalog() {
-        if (tree.size() == 1) {
-            initial();
-        }
-        MenuController.menuCatalog(tree);
-    }
+    public void menuCatalog() { MenuController.menuCatalog(tree); }
 
     public void menuManagement(Scanner in) {
         MenuController.menuManagement(in, hashMap, menuItems, tree);
